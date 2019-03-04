@@ -1,10 +1,10 @@
 Welcome to the iceyebee.github.io wiki!
 
-***
-### Setting Up Work Environment
-* Project management: Trello <br>
-* Terminal interface: iTerm2 <br>
-* Google cloud setup & login: ssh -i .ssh/id_rsa <\username>@<\ip address>
+*** 
+### Setting Up Work Environment 
+* Project management: _Trello_ <br>
+* Terminal interface: _iTerm2_ <br>
+* Google cloud setup & login: `ssh -i .ssh/id_rsa <username>@<ip address>`
 * Note taking: Markdown language <br>
 [Practice board](https://hackmd.io) <br>
 [Quick sheet on markdown language](https://guides.github.com/features/mastering-markdown/)
@@ -19,18 +19,27 @@ Welcome to the iceyebee.github.io wiki!
 
 ### NGS Tools <br>
 * bam mem: <br>
-Generate SAM file: <\program_name> <\reference_sequence> (FA data) <\read1> <\read2> (FASTQ files) <b>></b> <\sample_name>.sam <br>
-[Original bwa code (GItHub page)](https://github.com/lh3/bwa)
+**Generate SAM file**: `<program_name> -t# <reference_sequence> (FA data) <read1> <read2> (FASTQ files)` **>** `<sample_name>.sam` <br> [Original bwa code (GItHub page)](https://github.com/lh3/bwa)
 * samtools: <br>
-Generate BAM file: <\program_name> view -o <\sample_name>.bam
-**
+**Generate BAM file**: `<program_name> view -@# -bS` -o `<sample_name>.bam` <br>
+**Viewing**: Because BAM is a binary file format, it needs to be viewed with the **samtools view** command. <br> &nbsp; One way to view it is: `samtools view <sample_name>.bam | less -S` <br>
+* sambamba: <br>
+`<program_name> sort -p -t# -m#G --tmpdir=/xxx/tmp <sample_name>.bam -o <sample_name>_sorted.bam` <br> 
+`<program_name> flagstat -p -t# <sample_name>_sorted.bam > <sample_name>_sorted.stats`
 
 ***
-### Linux command: <br>
+### Working with Linux (Linux Commands): <br>
 * .bashrc ~ interprets typed input and runs commands <br>
-&nbsp;source .bashrc
-* <table>
-<tr><td>STDIN</td><td>0</td></tr>
-<tr><td>STDOUT</td><td>1</td></tr>
-<tr><td>STDERR</td><td>2</td></tr> </table>
+&nbsp;`source .bashrc` <br>
+* Ctrl + c ~ stops the program <br>
+* Redirecting: <br>
+
+|STDIN|0|
+|-----|:-:|
+|STDOUT|1|
+|STDERR|2| <br>
+* pipe command: (~is useful to deal with multiple commands, not applicable to "sequential" commands) <br>
+Example: `samtools view <sample_name>.bam | less -S`
+* tmux 
+* chmod
 
